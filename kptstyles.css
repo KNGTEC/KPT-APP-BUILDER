@@ -9,16 +9,26 @@ body{
     padding: 0;
 }
 
-.nav{
+.nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     width: 100%;
+    box-sizing: border-box;
+
     position: sticky;
-    z-index: 9999;
-    background: white;
     top: 0;
+    z-index: 99999;
+
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(139, 0, 139, 0.15);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
 }
+  
 
 header .logo{
     display: flex;
@@ -188,18 +198,22 @@ header .logo{
 .dropdown.active .dropbtn span {
     transform: rotate(180deg);
 }
-.startnav{
-    margin-right: 2cm;
-    padding: 10px;
+.startnav{   
+     padding: 20px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 10000;
 }
 
 .startnav a{
+        border: 1px solid transparent;
+    box-sizing: border-box;
     background-color: #8b008b;
     color: white;
     padding-right: 20px;
     padding-left: 20px;
-    padding-top: 10px;
-    padding-bottom: 10px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     font-size: 14px;
     border-radius: 5px;
     animation: glow 2s ease-in-out 3s infinite alternate;
@@ -208,7 +222,6 @@ header .logo{
     text-decoration: none;
     display: inline-block;
     transform-style: preserve-3d;
-
 }
 
 
@@ -226,7 +239,7 @@ header .logo{
 }
 
 .startnav a:hover{
-    transform: translateY(-6px) scale(1.14) rotateX(10deg);
+    transform: translateY(-6px) scale(1.12) rotateX(10deg);
     text-shadow: 0 0 15px #8b008b;
     background: white;
     border: 1px solid #8b008b;
@@ -237,8 +250,10 @@ header .logo{
 
 .arrow{
     margin-left: 5px;
-    transition: transform 1s cubic-bezier(.175,.885,.32,1.275),color 1s ease, text-shadow 1s ease;
-    transform-style: preserve-3d;       
+    transition: transform 1s ease;
+    transform-style: preserve-3d;    
+    padding: 10px;   
+    display: inline-block;
     animation: move 2s ease-in-out 0.0001s infinite alternate;   
 }
 
@@ -246,17 +261,15 @@ main{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-right: 1cm;
+    padding-right: 2cm;
 }
 .mainimg {
     animation: bounce 2s ease-in-out infinite alternate;
 }
 
 .mainimg img {
-    width: 130vh;
+    width: 120vh;
     height: 70vh;
-    margin-top: 20px;
-
     opacity: 0;
     box-shadow: 0 0 10px gray;
     transform-style: preserve-3d;
@@ -272,7 +285,7 @@ main{
     }
 
     to {
-        transform: translateY(20px) rotate(-3deg);
+        transform: translateY(10px) rotate(-3deg);
     }
 }
 
@@ -330,6 +343,14 @@ main{
     color: gray;
 }
 
+.mainlinks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    display: inline-flex;
+    width: fit-content;
+}
+
 .main .mainlinks .mainstart{
     background: linear-gradient(
         90deg,
@@ -337,6 +358,7 @@ main{
         rgb(44, 43, 43)
     ) ;
     color: white;
+    transform-style: preserve-3d;
     text-decoration: none;
     padding: 20px 90px 20px 90px;
     border-radius: 10px;
@@ -350,13 +372,61 @@ main{
 }
 
 .main .mainlinks .mainstart:hover .arrow{
-
+    transform: translateX(6px);
+}   
+.maintemp{
+    color: gray;
+    border: 1px solid gray;
+    text-decoration: none;
+    padding: 20px 90px 20px 90px;
+    border-radius: 10px;
+    margin-top: 1cm;
 }
 
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
 
+.feature-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
 
+    padding: 22px 18px;
+    min-height: 110px;
 
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: white;
 
-.main .mainlinks p .maintemp{
+    transition: transform .3s ease, box-shadow .3s ease;
+}
 
+.feature-card i {
+    color: #8b008b;
+    font-size: 23px;
+    min-width: 25px;
+    margin-top: 3px;
+}
+
+.feature-card h4 {
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
+    color: #666;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(139,0,139,0.12);
 }
