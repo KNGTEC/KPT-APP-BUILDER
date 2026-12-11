@@ -15,6 +15,8 @@ body{
     align-items: center;
     width: 100%;
     position: sticky;
+    z-index: 9999;
+    background: white;
     top: 0;
 }
 
@@ -74,6 +76,8 @@ header .logo{
 .mainnav{
     padding: 20px;
     border-radius: 10px;
+    position: relative;
+    z-index: 10000;
 }
 .mainnav:hover{
     background: #8b008b;
@@ -97,6 +101,7 @@ header .logo{
 .mainnav a{
     text-decoration: none;
     padding: 10px;
+    z-index: 1000;
     color: black;
     position: relative;
 }
@@ -119,7 +124,70 @@ header .logo{
 .mainnav a:hover{
     transition: 0.5s;
 }
+/* DROPDOWN CONTAINER */
 
+.dropdown {
+    display: inline-block;
+    position: relative;
+    z-index: 10000;
+}
+
+/* ARROW */
+
+.dropbtn span {
+    display: inline-block;
+    transition: transform .3s ease;
+    font-size: 17px;
+}
+
+/* DROPDOWN MENU */
+
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    z-index: 10002;
+
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: .3s ease;
+}
+
+/* DROPDOWN LINKS */
+
+.dropdown-content a {
+    display: block;
+    padding: 12px;
+    color: black !important;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.dropdown-content a:hover {
+    background: #8b008b;
+    color: white !important;
+}
+
+/* OPEN ON CLICK */
+
+.dropdown.active .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ROTATE ARROW */
+
+.dropdown.active .dropbtn span {
+    transform: rotate(180deg);
+}
 .startnav{
     margin-right: 2cm;
     padding: 10px;
@@ -165,14 +233,13 @@ header .logo{
     color: #8b008b;
 }
 
-.startnav a:hover .arrow{
-    
-    transition: 1s ;
-}
+
 
 .arrow{
     margin-left: 5px;
     transition: transform 1s cubic-bezier(.175,.885,.32,1.275),color 1s ease, text-shadow 1s ease;
+    transform-style: preserve-3d;       
+    animation: move 2s ease-in-out 0.0001s infinite alternate;   
 }
 
 main{
@@ -181,54 +248,60 @@ main{
     align-items: center;
     padding-right: 1cm;
 }
-.mainimg img{
+.mainimg {
+    animation: bounce 2s ease-in-out infinite alternate;
+}
+
+.mainimg img {
     width: 130vh;
     height: 70vh;
     margin-top: 20px;
-    animation: bounce 2s ease-in-out 0.0001s infinite alternate, intro 2s ease-in-out alternate ;
+
+    opacity: 0;
     box-shadow: 0 0 10px gray;
-    transition:0.1s cubic-bezier(.175,.885,.32,1.275),color 0.2s ease, text-shadow 0.3s ease;
     transform-style: preserve-3d;
-    
+
+    animation: intro 2s ease-in-out forwards;
+
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
 }
 
 @keyframes bounce {
     from {
-        transform: translateY(-20px);
-        
+        transform: translateY(-20px) rotate(-3deg) ;
     }
 
     to {
-        transform: translateZ(20px);
-    }
-    
-}
-
-@keyframes intro{
-    from{
-        opacity: 0;
-        transform: translateY(-20px);
+        transform: translateY(20px) rotate(-3deg);
     }
 }
 
-.mainimg img:hover{
-    transition: 1s;
-    transform-style: preserve-3d;       
-    animation: bounced 2s ease-in-out 0.0001s infinite alternate;
-}
-@keyframes bounced {
+@keyframes intro {
     from {
-        transform: scale(1.01);
-
+        opacity: 0;
     }
 
     to {
-        transform: scale(1.03);
-        box-shadow: 0 0 50px gray;
-
+        opacity: 1;
     }
 }
 
+.mainimg img:hover {
+    animation: intro 2s ease-in-out forwards,
+               hoverBounce 2s ease-in-out infinite alternate;
+}
+
+@keyframes hoverBounce {
+    from {
+        transform: scale(1);
+        box-shadow: 0 0 10px gray;
+    }
+
+    to {
+        transform: scale(1.05);
+        box-shadow: 0 0 50px gray;
+    }
+}
 .main{
     margin: 1cm;
     transition: 1s;
@@ -265,24 +338,24 @@ main{
     ) ;
     color: white;
     text-decoration: none;
-    padding: 20px 50px 20px 50px;
+    padding: 20px 90px 20px 90px;
     border-radius: 10px;
 }
 
 .main .mainlinks .mainstart:hover{
     transition: 1s;
+    transform:scale(1.12);
     transform-style: preserve-3d;       
-    animation: bounced 2s ease-in-out 0.0001s infinite alternate;
+    animation: glow 2s ease-in-out 0.0001s infinite alternate;
 }
 
-@keyframes starthover{
-    from{
-        transform: translateY(30px);
-    }
-    to{
-        transform: translateY(-10px);
-    }
+.main .mainlinks .mainstart:hover .arrow{
+
 }
+
+
+
+
 
 .main .mainlinks p .maintemp{
 
