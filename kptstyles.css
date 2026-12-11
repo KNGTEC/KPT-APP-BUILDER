@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500;600;700;800;900&display=swap');
+body{
+    font-family: 'Urbanist', sans-serif;
+    background-color: white;
+    color: black;
+    font-size: 2.11vh;
+    font-weight: 700;
+    margin: 0;
+    padding: 0;
+}
+
+.nav{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    position: sticky;
+    top: 0;
+}
+
+header .logo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 2cm;
+}
+
+.logo .img{
+    background: linear-gradient(
+        90deg,
+        black,
+        purple
+        
+    );
+    color: white;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: larger;
+    border-radius: 8px;
+    font-weight: 500;
+    transform-style: preserve-3d;
+    animation: move 2s ease-in-out 0.0001s infinite alternate;
+    transition: transform 1s cubic-bezier(.175,.885,.32,1.275),color 1s ease, text-shadow 1s ease;
+    margin-right: 10px;
+}
+
+@keyframes move {
+    from {
+        transform: translate(0);
+    }
+
+    to {
+     transform: translate(-20px);
+}
+}
+
+.logo .img:hover{
+    transform: rotate(340deg);
+    transition: 0.5s;
+}
+
+.logo .logoname{
+    font-weight: 800;
+}
+
+.logo .logoname .logosmall{
+    font-size: small;
+    font-weight: normal;
+    color: gray;
+}
+
+.mainnav{
+    padding: 20px;
+    border-radius: 10px;
+}
+.mainnav:hover{
+    background: #8b008b;
+    transition: 0.8s;
+    animation: navbounce 2s ease-in-out 0.0001s alternate infinite;
+}
+
+@keyframes navbounce{
+    from{
+        transform: translateY(3px);
+    }
+    to{
+        transform: translateY(-3px);
+    }
+}
+
+.mainnav:hover a{
+    color: white;
+}
+
+.mainnav a{
+    text-decoration: none;
+    padding: 10px;
+    color: black;
+    position: relative;
+}
+
+.mainnav a::after{
+    content :"";
+    position: absolute;
+    left: 0;
+    bottom: -0.00002px;
+    width: 0;
+    height: 2px;
+    background-color: white;
+}
+
+.mainnav a:hover::after{
+    width: 100%;
+    transition: 0.7s;
+}
+
+.mainnav a:hover{
+    transition: 0.5s;
+}
+
+.startnav{
+    margin-right: 2cm;
+    padding: 10px;
+}
+
+.startnav a{
+    background-color: #8b008b;
+    color: white;
+    padding-right: 20px;
+    padding-left: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    animation: glow 2s ease-in-out 3s infinite alternate;
+    transition: transform 1s cubic-bezier(.175,.885,.32,1.275),color 1s ease, text-shadow 1s ease;
+    margin-right: 2cm;
+    text-decoration: none;
+    display: inline-block;
+    transform-style: preserve-3d;
+
+}
+
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 0 20px transparent;
+    }
+
+    to {
+        box-shadow:
+            0 0 10px darkmagenta,
+            0 0 25px #dddfe0,
+            0 0 45px darkmagenta;
+    }
+}
+
+.startnav a:hover{
+    transform: translateY(-6px) scale(1.14) rotateX(10deg);
+    text-shadow: 0 0 15px #8b008b;
+    background: white;
+    border: 1px solid #8b008b;
+    color: #8b008b;
+}
+
+.startnav a:hover .arrow{
+    
+    transition: 1s ;
+}
+
+.arrow{
+    margin-left: 5px;
+    transition: transform 1s cubic-bezier(.175,.885,.32,1.275),color 1s ease, text-shadow 1s ease;
+}
+
+main{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-right: 1cm;
+}
+.mainimg img{
+    width: 130vh;
+    height: 70vh;
+    margin-top: 20px;
+    animation: bounce 2s ease-in-out 0.0001s infinite alternate, intro 2s ease-in-out alternate ;
+    box-shadow: 0 0 10px gray;
+    transition:0.1s cubic-bezier(.175,.885,.32,1.275),color 0.2s ease, text-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(-20px);
+        
+    }
+
+    to {
+        transform: translateZ(20px);
+    }
+    
+}
+
+@keyframes intro{
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+.mainimg img:hover{
+    transition: 1s;
+    transform-style: preserve-3d;       
+    animation: bounced 2s ease-in-out 0.0001s infinite alternate;
+}
+@keyframes bounced {
+    from {
+        transform: scale(1.01);
+
+    }
+
+    to {
+        transform: scale(1.03);
+        box-shadow: 0 0 50px gray;
+
+    }
+}
+
+.main{
+    margin: 1cm;
+    transition: 1s;
+    transform-style: preserve-3d;       
+    animation: intro 2s ease-in-out alternate ;
+}
+
+.main h1{
+    font-size: 50px; 
+}
+
+.main h1 .run{
+    color: darkmagenta;
+}
+
+.list li{
+    display: inline-block;
+    padding: 5px;
+}
+
+.list li span{
+    color: darkmagenta;
+}
+
+.main .maininfo{
+    color: gray;
+}
+
+.main .mainlinks .mainstart{
+    background: linear-gradient(
+        90deg,
+        #8b008b,
+        rgb(44, 43, 43)
+    ) ;
+    color: white;
+    text-decoration: none;
+    padding: 20px 50px 20px 50px;
+    border-radius: 10px;
+}
+
+.main .mainlinks .mainstart:hover{
+    transition: 1s;
+    transform-style: preserve-3d;       
+    animation: bounced 2s ease-in-out 0.0001s infinite alternate;
+}
+
+@keyframes starthover{
+    from{
+        transform: translateY(30px);
+    }
+    to{
+        transform: translateY(-10px);
+    }
+}
+
+.main .mainlinks p .maintemp{
+
+}
